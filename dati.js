@@ -6,7 +6,7 @@
 // =====================================================================
 window.CF_DATI = {
   // Persone già in lista (bonifico ricevuto). Aggiornalo a mano: 63 → 64 …
-  inLista: 0,
+  inLista: 7,
   posti: 120,
 
   // Prezzi in euro. Il ridotto vale per i bonifici fatti fino a ultimoGiornoRidotto
