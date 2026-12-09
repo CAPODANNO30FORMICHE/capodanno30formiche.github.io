@@ -13,7 +13,7 @@ window.CF_DATI = {
   // compreso (formato AAAA-MM-GG); dal giorno dopo il sito mostra il prezzo pieno.
   prezzoRidotto: 45,
   prezzoPieno: 50,
-  ultimoGiornoRidotto: "2026-12-15",
+  ultimoGiornoRidotto: "2026-12-20",
 
   // Dati per il bonifico
   intestatario: "JAN EVANGELISTI",
