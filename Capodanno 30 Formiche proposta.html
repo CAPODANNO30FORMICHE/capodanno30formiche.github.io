@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capodanno 30 Formiche</title>
+<meta name="x-search" content="Sito di una festa di Capodanno in un locale underground: posti a numero chiuso con contatore, prezzi a scaglioni e dati per il bonifico da copiare. Dietro la pagina c'è una luce sfocata presa dal video del locale che cambia mentre scorri. Toni scuri, rosso, luce di abat-jour e titoli in serif.">
+<meta name="description" content="31 dicembre al 30 Formiche, Pigneto. Il locale tutto per noi: open bar e DJ. 120 posti.">
+<meta property="og:title" content="Capodanno 30 Formiche">
+<meta property="og:description" content="31 dicembre al Pigneto. Il locale tutto per noi: open bar e DJ. 120 posti.">
+<meta property="og:image" content="https://capodanno30formiche.github.io/assets/og.jpg">
+<meta name="theme-color" content="#110908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE  occasion: a night out among friends, hushed and warm rather than loud
+   IDEA   the venue itself: red-painted floor, whitewashed brick vaults, table lamps, a bar counter covered in stickers; the ticket is a paper stub
+   PICTURE blurred frames of the venue video as a full-screen light behind the page, shifting room by room as you scroll
+   COLOUR cantina black ground, vault-white ink, floor red in full-width bands, sofa teal for "confirmed", lamp light only where something glows
+   TYPE   Bodoni Moda for names and numbers on paper, IBM Plex Sans for text, Plex Mono only for codes, IBAN and the clock
+   LAYOUT laptop: title and facts left, portrait clip right; phone: title, clip, facts, button */
+:root {
+  color-scheme: dark;
+  --bg: #110908; --plate: #1b110f; --rule: #3a2621; --dust: #a8958b; --ash: #d6c9bf; --paper: #f3ebe0; --ink: #1a0f0d;
+  --red: #b3241b; --red-deep: #6a0e15; --teal: #3bb8a8; --teal-ink: #0f6e63; --lamp: #f6a54a; --lamp-ink: #a25a0c;
+  --display: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --gut: max(16px, 4vw, env(safe-area-inset-left, 0px));
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { background: var(--bg); }
+body { margin: 0; background: transparent; color: var(--paper); font: 400 16.5px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, video, canvas { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+h2 { font: 400 clamp(34px, 4.6vw, 54px)/1.05 var(--display); letter-spacing: -.015em; }
+p { margin: 0; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--gut); }
+.band { padding-block: clamp(56px, 8vw, 112px); }
+.muted { color: var(--ash); }
+.nowrap { white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border: 1px solid var(--paper); border-radius: 999px; background: var(--paper); color: var(--ink); font: 600 15px/1 var(--body); text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: transparent; color: var(--paper); }
+.btn.ghost { background: transparent; color: var(--paper); border-color: var(--rule); }
+.btn.ghost:hover { border-color: var(--paper); }
+.btn[disabled] { opacity: .5; cursor: progress; }
+.sticker { display: inline-block; padding: 5px 11px 6px; border-radius: 6px; font: 600 13px/1.2 var(--body); transform: rotate(-2deg); background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.4); }
+.sticker.red { background: var(--red); color: var(--paper); }
+.sticker.teal { background: var(--teal); color: var(--ink); transform: rotate(1.5deg); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+<script>
+// =====================================================================
+//  DATI DELLA FESTA — l'unico file da modificare.
+//  Su GitHub: apri questo file, tocca la matita (Edit), cambia i valori,
+//  poi "Commit changes". Il sito si aggiorna da solo in circa un minuto.
+//  Attenzione a lasciare virgolette e virgole come sono.
+// =====================================================================
+window.CF_DATI = {
+  // Persone già in lista (bonifico ricevuto). Aggiornalo a mano: 63 → 64 …
+  inLista: 0,
+  posti: 120,
+
+  // Prezzi in euro. Il ridotto vale per i bonifici fatti fino a ultimoGiornoRidotto
+  // compreso (formato AAAA-MM-GG); dal giorno dopo il sito mostra il prezzo pieno.
+  prezzoRidotto: 45,
+  prezzoPieno: 50,
+  ultimoGiornoRidotto: "2026-12-20",
+
+  // Dati per il bonifico
+  intestatario: "JAN EVANGELISTI",
+  iban: "IT32 B036 7401 6000 0021 1890 211",
+
+  // Link d'invito al gruppo WhatsApp (https://chat.whatsapp.com/...)
+  whatsapp: "https://chat.whatsapp.com/KSLyXhx7YoDDIuIUq3KzHc",
+
+  // Serata
+  apertura: "22:30",
+  chiusura: "5:00",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=30+Formiche+Via+del+Mandrione+3+Roma",
+};
+
+</script>
+</head>
+<body>
+<div class="glow" id="glow" aria-hidden="true"><canvas></canvas></div>
+
+<style>
+.top { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); background: rgba(17, 9, 8, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+.mark { font: 500 22px/1 var(--display); text-decoration: none; white-space: nowrap; }
+.top nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+.top nav a:not(.btn) { font: 500 14px/1 var(--body); color: var(--ash); text-decoration: none; white-space: nowrap; }
+.top nav a:not(.btn):hover { color: var(--paper); }
+.top .btn { min-height: 40px; padding: 9px 16px 9px 13px; font-size: 14px; }
+.bulb { width: 9px; height: 9px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 10px 2px rgba(246, 165, 74, .7); animation: flicker 5s infinite; }
+@keyframes flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .35; } 94% { opacity: 1; } 96% { opacity: .5; } }
+@media (max-width: 760px) { .top nav a:not(.btn) { display: none; } }
+.demo { background: var(--lamp); color: var(--ink); font: 500 13.5px/1.4 var(--body); text-align: center; padding: 6px var(--gut); }
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">30 Formiche</a>
+    <nav aria-label="Sezioni">
+      <a href="#dentro">Cosa c'è</a>
+      <a href="#biglietti">Biglietti</a>
+            <a class="btn" href="#paga" id="topCta"><span class="bulb" aria-hidden="true"></span><span>Prendi il biglietto</span></a>
+    </nav>
+  </div>
+</header>
+<div class="demo" id="demoBar" hidden>Anteprima: in dati.js mancano ancora IBAN e intestatario.</div>
+
+<style>
+/* the glow: blurred frames of the venue video, full screen behind everything, changing with scroll */
+.glow { position: fixed; inset: 0; z-index: -1; background: #160b09 url("data:image/jpeg;base64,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") center / cover no-repeat; }
+.glow canvas { position: absolute; inset: 0; width: 100%; height: 100%; transform: scale(1.08); }
+.glow::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(120% 90% at 50% 40%, rgba(17, 9, 8, .26), rgba(17, 9, 8, .72)); }
+.glow::after { content: ""; position: absolute; inset: 0; z-index: 2; opacity: .09; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.hero { min-height: calc(100svh - 60px); display: grid; align-content: end; gap: clamp(28px, 4vw, 48px); padding-block: clamp(48px, 10vh, 120px) clamp(28px, 5vh, 56px); }
+h1 { font: 400 clamp(62px, 11.5vw, 172px)/.88 var(--display); letter-spacing: -.03em; text-shadow: 0 2px 40px rgba(17, 9, 8, .35); }
+h1 span { display: block; font-style: italic; color: #e9d9c8; white-space: nowrap; }
+.hero-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 96px); align-items: end; }
+.hero-l { display: grid; gap: 24px; }
+.lede { font: 400 clamp(21px, 2.2vw, 28px)/1.3 var(--display); max-width: 30ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-r { display: grid; gap: 22px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin: 0; padding-bottom: 18px; border-bottom: 1px solid rgba(243, 235, 224, .22); }
+.facts dt { font-size: 13.5px; color: var(--dust); }
+.facts dd { margin: 2px 0 0; font-weight: 500; }
+.meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.meter-top b { font: 400 34px/1 var(--display); }
+.meter-top b small { font: 400 20px/1 var(--display); color: var(--ash); }
+.meter-top > span { font-size: 14px; color: var(--ash); }
+.bar { position: relative; height: 10px; margin-top: 12px; border-radius: 99px; background: rgba(17, 9, 8, .55); box-shadow: inset 0 0 0 1px rgba(243, 235, 224, .18); overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; transition: width .8s ease; }
+.bar .conf { background: var(--red); }
+.hero-foot { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid rgba(243, 235, 224, .22); font-size: 14.5px; color: var(--ash); }
+.clock { font: 500 14.5px/1.4 var(--mono); color: var(--paper); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hero-foot a { color: var(--ash); text-decoration: none; }
+.hero-foot a:hover { color: var(--paper); }
+@media (max-width: 860px) { .hero-row { grid-template-columns: 1fr; } .hero { min-height: auto; padding-top: 18vh; } }
+@media (max-width: 420px) { .facts { grid-template-columns: 1fr 1fr; gap: 12px 16px; } }
+</style>
+<section class="hero wrap" aria-labelledby="title" data-f="37">
+  <h1 id="title">Capodanno <span>30 Formiche</span></h1>
+  <div class="hero-row">
+    <div class="hero-l">
+      <p class="lede">Il locale tutto per noi. Open bar, DJ e la mezzanotte sotto le volte di mattoni del Pigneto.</p>
+      <div class="actions">
+        <a class="btn js-cta" href="#paga">Prendi il biglietto · <span class="js-price">45 €</span></a>
+        <a class="btn ghost" href="#dentro">Cosa c'è dentro</a>
+      </div>
+    </div>
+    <div class="hero-r">
+      <dl class="facts">
+        <div><dt>Quando</dt><dd>31 dicembre, dalle <span class="js-doors nowrap">22:30</span></dd></div>
+        <div><dt>Dove</dt><dd><a class="js-maps" href="#">Via del Mandrione 3</a></dd></div>
+        <div><dt>Dentro</dt><dd>Open bar e DJ fino alle <span class="js-until">5:00</span></dd></div>
+        <div><dt>Biglietto</dt><dd><span class="js-price nowrap">45 €</span> <span class="muted">poi <span class="js-late nowrap">50 €</span></span></dd></div>
+      </dl>
+      <div class="meter" aria-live="polite">
+        <div class="meter-top"><b><span class="js-conf">0</span> <small>su <span class="js-cap">120</span></small></b><span class="js-meter-note">in lista</span></div>
+        <div class="bar" role="img" aria-label="Posti presi"><i class="conf js-bar-conf" style="width:0"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot"><span>A mezzanotte mancano <span class="clock js-clock">–</span></span><a href="#dentro">Scorri ↓</a></div>
+</section>
+
+<style>
+.night { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+.items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.item svg { width: 56px; height: 56px; margin-bottom: 16px; stroke: var(--paper); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.item h3 { font: 400 26px/1.1 var(--display); margin-bottom: 8px; }
+.item p { color: var(--ash); }
+@media (max-width: 860px) { .night { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .items { grid-template-columns: 1fr; gap: 28px; } .item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 18px; } .item svg { grid-row: span 2; margin: 0; } }
+</style>
+<section class="band wrap" id="dentro" aria-labelledby="nightTitle" data-f="150">
+  <div class="night">
+    <h2 id="nightTitle">Cosa c'è dentro</h2>
+    <div class="items">
+      <div class="item">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 10h28l-3 22a11 11 0 0 1-22 0z"/><path d="M28 43v6M20 49h16"/><path d="M16.5 22h23"/><circle cx="34" cy="16" r="2"/></svg>
+        <h3>Open bar</h3>
+        <p>Tutta la notte, dai due banconi. Nessun gettone, nessuna cassa: hai già pagato.</p>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="20"/><circle cx="28" cy="28" r="6"/><circle cx="28" cy="28" r="1.5"/><path d="M28 12a16 16 0 0 1 16 16M28 17a11 11 0 0 1 11 11"/></svg>
+        <h3>DJ</h3>
+        <p>Musica dalla mezzanotte in poi, fino alle <span class="js-until">5:00</span>, nella sala in fondo sotto l'arco.</p>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="18" cy="28" r="9"/><circle cx="18" cy="28" r="3"/><path d="M27 28h22M41 28v8M47 28v6"/></svg>
+        <h3>Solo noi</h3>
+        <p>Il locale è chiuso al pubblico. Dentro ci sono soltanto le <span class="js-cap">120</span> persone in lista.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tickets { background: rgba(179, 36, 27, .9); color: var(--paper); }
+.tk-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+.tk-grid h2 { margin-bottom: 18px; }
+.tk-grid > div > p { max-width: 46ch; color: #f6dcd4; }
+.tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.tier { position: relative; padding: 22px 22px 20px; background: var(--paper); color: var(--ink); border-radius: 6px;
+  -webkit-mask: radial-gradient(circle 11px at 0 64%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 64%, #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 11px at 0 64%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 64%, #0000 98%, #000) right / 51% 100% no-repeat; }
+.tier b { display: block; font: 400 clamp(48px, 6vw, 72px)/1 var(--display); letter-spacing: -.02em; }
+.tier .when { display: block; margin-top: 6px; font-weight: 500; }
+.tier .t-inc { display: block; margin-top: 26px; padding-top: 12px; border-top: 1.5px dashed rgba(26, 15, 13, .3); font-size: 14px; color: #5b4a44; }
+.tier .sticker { position: absolute; top: 16px; right: 14px; }
+.tier.past { opacity: .5; }
+.tier.past b { text-decoration: line-through; text-decoration-thickness: 3px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 14px; padding-block: 18px; border-top: 1px solid rgba(243, 235, 224, .28); counter-increment: s; }
+.steps li:last-child { border-bottom: 1px solid rgba(243, 235, 224, .28); }
+.steps li::before { content: counter(s); grid-row: span 2; font: italic 400 40px/1 var(--display); color: #f6dcd4; }
+.steps b { font-weight: 600; }
+.steps span { color: #f6dcd4; font-size: 15.5px; }
+@media (max-width: 860px) { .tk-grid { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .tiers { grid-template-columns: 1fr; } }
+</style>
+<section class="tickets band" id="biglietti" aria-labelledby="tkTitle" data-f="30">
+  <div class="wrap tk-grid">
+    <div>
+      <h2 id="tkTitle">Due prezzi, conta la data del bonifico</h2>
+      <p>Il biglietto è uno a testa e comprende tutta la serata. Prima fai il bonifico, meno spendi.</p>
+      <div class="tiers">
+        <div class="tier" id="tierEarly"><span class="sticker teal js-now-early">Adesso</span><b class="js-early">45 €</b><span class="when">bonifico entro il <span class="js-early-date nowrap">20 dicembre</span></span><span class="t-inc">Open bar, DJ, ingresso</span></div>
+        <div class="tier" id="tierLate"><span class="sticker teal js-now-late" hidden>Adesso</span><b class="js-late">50 €</b><span class="when">bonifico dal <span class="js-late-date nowrap">21 dicembre</span></span><span class="t-inc">Open bar, DJ, ingresso</span></div>
+      </div>
+    </div>
+    <ol class="steps" aria-label="Come funziona">
+      <li><b>Copi IBAN e intestatario</b><span>Li trovi qui sotto, con l'importo giusto per la data di oggi.</span></li>
+      <li><b>Fai il bonifico</b><span>Nella causale scrivi "Capodanno 30F" con il tuo nome e cognome.</span></li>
+      <li><b>Lo scrivi nel gruppo</b><span>Un messaggio nel gruppo WhatsApp della festa per dire che hai pagato.</span></li>
+      <li><b>Sei in lista</b><span>Controlliamo l'accredito e ti aggiungiamo a mano. Il contatore in alto sale di uno.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.payg { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+.pay-head { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
+.pay-head p { color: var(--ash); max-width: 60ch; }
+.pay { display: grid; gap: 22px; }
+label { display: grid; gap: 6px; font-weight: 500; font-size: 15px; }
+label small { font-weight: 400; color: var(--dust); font-size: 13.5px; }
+input[type=text] { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 6px; background: var(--plate); color: var(--paper); font: 400 16px/1.2 var(--body); }
+input:focus { outline: none; border-color: var(--paper); }
+.pay dl { margin: 0; border-top: 1px solid var(--rule); }
+.pay dl > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+.pay dt { color: var(--dust); font-size: 14.5px; }
+.pay dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.pay dd.code { font: 500 16px/1.4 var(--mono); }
+.pay dd.big { font: 400 34px/1 var(--display); }
+.copy { min-height: 44px; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--paper); font: 500 14px/1 var(--body); cursor: pointer; white-space: nowrap; }
+.copy:hover { border-color: var(--paper); }
+.note { color: var(--ash); font-size: 15px; }
+.note b { color: var(--paper); font-weight: 600; }
+.then { display: grid; gap: 14px; padding: 22px; border-radius: 8px; background: var(--plate); border: 1px solid var(--rule); }
+.then h3 { font: 400 28px/1.1 var(--display); }
+.then .btn { justify-self: start; }
+.wa { background: var(--teal); border-color: var(--teal); color: var(--ink); }
+.wa:hover { background: transparent; color: var(--teal); }
+.closed { padding: 28px; border: 1px solid var(--rule); border-radius: 8px; background: var(--plate); }
+.closed h3 { font: 400 32px/1.1 var(--display); margin-bottom: 10px; }
+@media (max-width: 860px) { .payg { grid-template-columns: 1fr; } .pay-head { order: -2; } .ticket-col { order: -1; } }
+@media (max-width: 520px) { .pay dl > div { grid-template-columns: minmax(0, 1fr) auto; } .pay dt { grid-column: 1 / -1; } }
+
+/* the paper ticket */
+.ticket { position: relative; color: var(--ink); background: var(--paper); border-radius: 8px; display: grid; grid-template-columns: minmax(0, 1fr) 96px; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .9);
+  -webkit-mask: radial-gradient(circle 12px at calc(100% - 96px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 12px at calc(100% - 96px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 12px at calc(100% - 96px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 12px at calc(100% - 96px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.t-main { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 16px; }
+.t-ev { font: 400 26px/1.05 var(--display); }
+.t-ev i { color: var(--red); }
+.t-meta { font-size: 13.5px; color: #5b4a44; margin-top: 4px; }
+.t-name { font: 500 21px/1.2 var(--body); min-height: 1.2em; border-bottom: 1.5px solid rgba(26, 15, 13, .2); padding-bottom: 6px; overflow-wrap: anywhere; }
+.t-name.empty { color: #a89890; font-weight: 400; }
+.t-row { display: flex; gap: 28px; flex-wrap: wrap; font-size: 14px; color: #5b4a44; }
+.t-row b { display: block; color: var(--ink); font: 500 17px/1.3 var(--mono); }
+.t-stub { border-left: 1.5px dashed rgba(26, 15, 13, .3); display: grid; place-items: center; padding: 14px 8px; }
+.t-stub span { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 34px/1 var(--display); white-space: nowrap; }
+.stamp { position: absolute; right: 116px; bottom: 22px; padding: 6px 12px; border: 2.5px solid currentColor; border-radius: 6px; font: 700 15px/1.1 var(--body); text-transform: uppercase; letter-spacing: .04em; transform: rotate(-8deg); color: var(--lamp-ink); background: rgba(243, 235, 224, .85); }
+.ticket-note { margin-top: 14px; font-size: 14px; color: var(--dust); }
+@media (max-width: 420px) { .ticket { grid-template-columns: minmax(0, 1fr) 70px; -webkit-mask: radial-gradient(circle 10px at calc(100% - 70px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at calc(100% - 70px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 10px at calc(100% - 70px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at calc(100% - 70px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; } .t-stub span { font-size: 26px; } .t-ev { font-size: 22px; } .stamp { right: 84px; } }
+</style>
+<section class="band wrap" id="paga" aria-labelledby="payTitle" data-f="40">
+  <div class="payg">
+    <div class="pay-head">
+      <h2 id="payTitle">Il tuo biglietto</h2>
+      <p>Un biglietto a persona. Fai il bonifico con questi dati, poi scrivilo nel gruppo WhatsApp: ti aggiungiamo noi alla lista.</p>
+    </div>
+
+    <div>
+      <div class="pay" id="payArea">
+        <label for="fName">Il tuo nome e cognome <small>Scrivilo qui e copia la causale già pronta: è così che ti troviamo nella lista</small><input id="fName" type="text" autocomplete="name" maxlength="70"></label>
+        <dl>
+          <div><dt>Importo</dt><dd class="big js-price">45 €</dd><span></span></div>
+          <div><dt>Intestatario</dt><dd class="js-holder">JAN EVANGELISTI</dd><button class="copy" type="button" data-copy="holder">Copia</button></div>
+          <div><dt>IBAN</dt><dd class="code js-iban">IT32 B036 7401 6000 0021 1890 211</dd><button class="copy" type="button" data-copy="iban">Copia</button></div>
+          <div><dt>Causale</dt><dd class="code js-causale">Capodanno 30F + nome e cognome</dd><button class="copy" type="button" data-copy="causale">Copia</button></div>
+        </dl>
+        <p class="note js-price-note"></p>
+        <div class="then">
+          <h3>Fatto il bonifico? Scrivilo nel gruppo</h3>
+          <p class="note">Un messaggio tipo "fatto il bonifico, <span class="js-who">Nome Cognome</span>". Appena vediamo l'accredito ti mettiamo in lista e il contatore qui sopra sale di uno.</p>
+          <a class="btn wa js-wa" href="#" target="_blank" rel="noopener" hidden>Apri il gruppo WhatsApp</a>
+          <p class="note js-wa-missing" hidden>Il link al gruppo compare qui a breve. Intanto scrivi a chi ti ha mandato questo sito.</p>
+        </div>
+      </div>
+
+      <div class="closed" id="closedArea" hidden>
+        <h3>La lista è piena</h3>
+        <p class="muted">Tutti i <span class="js-cap">120</span> posti sono presi. Non fare bonifici: se si libera un posto lo diciamo nel gruppo WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="ticket-col">
+      <div class="ticket" aria-hidden="true">
+        <div class="t-main">
+          <div><div class="t-ev">Capodanno <i>30 Formiche</i></div><div class="t-meta">31 dicembre 2026 · Via del Mandrione 3, Roma</div></div>
+          <div class="t-name empty" id="tName">Il tuo nome</div>
+          <div class="t-row"><span>Prezzo<b class="js-price">45 €</b></span><span>Porte<b class="js-doors">22:30</b></span></div>
+        </div>
+        <div class="t-stub"><span>Ingresso</span></div>
+        <div class="stamp">Da pagare</div>
+      </div>
+      <p class="ticket-note">Il biglietto vero è il tuo nome nella lista all'ingresso.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer.foot { border-top: 1px solid var(--rule); padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); color: var(--ash); font-size: 15px; }
+.foot .wrap { display: flex; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; align-items: baseline; }
+.foot .mark { font-size: 26px; color: var(--paper); }
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <span class="mark">Capodanno 30 Formiche</span>
+    <span>31 dicembre 2026 · <a class="js-maps" href="#">Via del Mandrione 3, Roma</a></span>
+    <span>Paghi con bonifico, entri con il nome in lista</span>
+  </div>
+</footer>
+
+<style>
+/* ===== variante bianco e nero a puntini, vetro, sans + mono ===== */
+:root { --bg:#000; --plate:#0b0b0b; --rule:rgba(255,255,255,.16); --dust:#c4c4c4; --ash:#e2e2e2; --paper:#fff; --ink:#000;
+  --red:#ff3b2f; --teal:#fff; --lamp:#ff3b2f; --lamp-ink:#000;
+  --display: "Inter Tight", "IBM Plex Sans", system-ui, sans-serif;
+  --glass: rgba(20,20,20,.42); --glass-line: rgba(255,255,255,.18); }
+body { text-shadow: 0 0 10px #000, 0 0 3px #000; }
+.ticket, .tier, .btn, .sticker, .demo, .stamp, .glassy, .top { text-shadow:none; }
+h1, h2, h3, .lede, .mark, .tier b, .pay dd.big, .meter-top b { font-family: var(--display) !important; font-style: normal !important; }
+h1 { font-weight: 700 !important; letter-spacing: -.045em !important; line-height: .9 !important; text-transform: uppercase; font-size: clamp(44px, 13.4vw, 172px) !important; }
+h1 span { font-style: normal; color: var(--paper); }
+h2 { font-weight: 600 !important; letter-spacing: -.035em !important; }
+h3 { font-weight: 600 !important; letter-spacing: -.02em; }
+.lede { font-weight: 400 !important; letter-spacing: -.01em; }
+.mark { font-weight: 700 !important; letter-spacing: -.03em; text-transform: uppercase; font-size: 19px !important; }
+/* etichette tecniche in mono */
+.facts dt, .pay dt, .meter-top > span, .hero-foot, .tier .when, .tier .t-inc, .sticker, .pay label small, .demo {
+  font-family: var(--mono) !important; }
+.facts dt, .pay dt { text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px !important; }
+.sticker { text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px !important; border-radius: 3px; }
+.steps li::before { font: 500 13px/1.9 var(--mono) !important; content: "0" counter(s) !important; color: var(--red) !important; }
+/* sfondo */
+.glow { background:#000; }
+.glow canvas { image-rendering: pixelated; image-rendering: crisp-edges; transform:none; }
+.glow::before { background: radial-gradient(120% 90% at 50% 35%, rgba(0,0,0,.05), rgba(0,0,0,.7)); }
+.glow::after { display:none; }
+/* vetro */
+.top, .glassy, .pay dl, .then, .item, .bar {
+  background: var(--glass) !important; border: 1px solid var(--glass-line) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px -12px rgba(0,0,0,.8); }
+.top { border-width: 0 0 1px !important; border-radius: 0; background: rgba(10,10,10,.5) !important; }
+.item { padding: 20px; border-radius: 18px; }
+.item p { color: var(--ash); }
+.pay dl { padding: 4px 18px; border-radius: 18px; }
+.pay dl > div:last-child { border-bottom: 0; }
+.then { border-radius: 18px; }
+.then, .pay dl, .item { text-shadow: none; }
+.pay dd.big { color: var(--red); font-weight: 600 !important; }
+.copy { border-color: var(--glass-line); background: rgba(255,255,255,.06); }
+.pay input { background: rgba(20,20,20,.5) !important; border-color: var(--glass-line) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-radius: 12px; }
+.btn.ghost { background: rgba(20,20,20,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-color: var(--glass-line); }
+/* contatore e prezzi in rosso */
+.bar { height: 12px; box-shadow: none; }
+.bar .conf { background: var(--red); }
+.bulb { background: var(--red); box-shadow: 0 0 10px 2px rgba(255,59,47,.6); }
+.tickets { background: rgba(0,0,0,.35); border-block: 1px solid var(--glass-line); }
+.tk-grid > div > p, .steps span { color:#d8d8d8; }
+.steps li, .steps li:last-child { border-color: var(--glass-line); }
+.tier { border-radius: 10px; }
+.tier b { color: var(--red); font-weight: 600 !important; letter-spacing: -.04em; }
+.tier .t-inc { color:#555; border-top-color: rgba(0,0,0,.25); }
+.tier .sticker, .sticker.teal, .sticker.red { background: var(--red); color:#fff; box-shadow:none; }
+.wa { background:#fff; border-color:#fff; color:#000; }
+.wa:hover { color:#fff; }
+.ticket { border-radius: 12px; }
+.stamp { color: var(--red); border-color: var(--red); background: rgba(255,255,255,.9); font-family: var(--mono) !important; }
+.t-ev i { color: var(--red); font-style: normal; }
+.demo { background: var(--red); color:#fff; }
+</style>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const setAll = (sel, txt) => $$(sel).forEach((el) => { el.textContent = txt; });
+  const eur = (n) => n + " €";
+  const MONTHS = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+  const parseDay = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const dayIT = (dt) => dt.getDate() + " " + MONTHS[dt.getMonth()];
+
+
+  // ---- dati della festa
+  let ev = null;
+  function paint(e) {
+    ev = e;
+    const early = e.price_now === e.price_early && e.price_early !== e.price_late;
+    const lateFrom = parseDay(e.early_until); lateFrom.setDate(lateFrom.getDate() + 1);
+    setAll(".js-price", eur(e.price_now));
+    setAll(".js-early", eur(e.price_early));
+    setAll(".js-late", eur(e.price_late));
+    setAll(".js-early-date", dayIT(parseDay(e.early_until)));
+    setAll(".js-late-date", dayIT(lateFrom));
+    setAll(".js-cap", e.capacity);
+    setAll(".js-conf", e.confirmed);
+    setAll(".js-holder", e.holder);
+    setAll(".js-iban", e.iban);
+    const free = Math.max(0, e.capacity - e.confirmed);
+    $(".js-meter-note").textContent = free ? "in lista, " + (free === 1 ? "resta 1 posto" : "restano " + free + " posti") : "in lista: è tutto pieno";
+    $(".js-bar-conf").style.width = Math.min(100, (e.confirmed / e.capacity) * 100) + "%";
+    $("#tierEarly").classList.toggle("past", !early);
+    $(".js-now-early").hidden = !early;
+    $(".js-now-late").hidden = early;
+    $(".js-price-note").textContent = early
+      ? "Il prezzo di " + eur(e.price_early) + " vale per i bonifici fatti entro il " + dayIT(parseDay(e.early_until)) + ". Dal " + dayIT(lateFrom) + " sono " + eur(e.price_late) + "."
+      : "Conta la data del bonifico.";
+    const wa = $(".js-wa");
+    wa.hidden = !e.whatsapp_link; if (e.whatsapp_link) wa.href = e.whatsapp_link;
+    $(".js-wa-missing").hidden = !!e.whatsapp_link;
+    const full = free === 0;
+    $("#payArea").hidden = full; $("#closedArea").hidden = !full; $(".ticket-col").hidden = full;
+    $$(".js-cta").forEach((a) => { a.firstChild.textContent = full ? "Lista piena" : "Prendi il biglietto · "; a.lastElementChild.hidden = full; });
+  }
+  // ---- i dati stanno in dati.js: lo carico sempre fresco, senza cache
+  const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function start() {
+    const D = window.CF_DATI || {};
+    const e = {
+      capacity: Math.max(1, +D.posti || 120), confirmed: Math.max(0, +D.inLista || 0),
+      price_early: +D.prezzoRidotto || 45, price_late: +D.prezzoPieno || 50, early_until: D.ultimoGiornoRidotto || "2026-12-20",
+      holder: (D.intestatario || "").trim(), iban: (D.iban || "").trim(), whatsapp_link: (D.whatsapp || "").trim(),
+    };
+    e.price_now = today() <= e.early_until ? e.price_early : e.price_late;
+    setAll(".js-doors", D.apertura || "22:30");
+    setAll(".js-until", D.chiusura || "5:00");
+    $$(".js-maps").forEach((a) => { a.href = D.mapsUrl || "#"; });
+    if (!e.iban || !e.holder) {
+      $("#demoBar").hidden = false;
+      e.holder = e.holder || "in arrivo"; e.iban = e.iban || "in arrivo";
+    }
+    paint(e);
+  }
+  start();
+
+  // ---- causale e biglietto con il nome
+  const fName = $("#fName");
+  const nameLive = () => {
+    const n = fName.value.trim().replace(/\s+/g, " ");
+    $("#tName").textContent = n || "Il tuo nome";
+    $("#tName").classList.toggle("empty", !n);
+    setAll(".js-causale", "Capodanno 30F " + (n || "+ nome e cognome"));
+    setAll(".js-who", n || "Nome Cognome");
+  };
+  fName.addEventListener("input", nameLive);
+  $("#payArea").addEventListener("click", (e) => {
+    const b = e.target.closest(".copy"); if (!b || !ev || ev.iban === "in arrivo") return;
+    const n = fName.value.trim().replace(/\s+/g, " ");
+    const v = { holder: ev.holder, iban: ev.iban.replace(/\s/g, ""), causale: "Capodanno 30F " + n }[b.dataset.copy];
+    const done = () => { b.textContent = "Copiato"; setTimeout(() => { b.textContent = "Copia"; }, 1600); };
+    if (b.dataset.copy === "causale" && !n) { fName.focus(); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, () => { b.textContent = "Copia a mano"; });
+  });
+
+  // ---- conto alla rovescia
+  const target = new Date(2027, 0, 1, 0, 0, 0);
+  const clock = $(".js-clock");
+  const tick = () => {
+    let d = Math.max(0, target - Date.now()) / 1000;
+    if (d === 0) { clock.textContent = "Buon anno!"; return; }
+    const g = Math.floor(d / 86400); d -= g * 86400;
+    const h = Math.floor(d / 3600); d -= h * 3600;
+    const m = Math.floor(d / 60); const s = Math.floor(d - m * 60);
+    clock.textContent = g + " g " + String(h).padStart(2, "0") + " h " + String(m).padStart(2, "0") + " m " + String(s).padStart(2, "0") + " s";
+  };
+  tick(); setInterval(tick, 1000);
+
+  // ---- la luce sfocata del locale che cambia scorrendo
+  const DITHER_PX = 4, DITHER_LO = 0.08, DITHER_GAIN = 1.1, DITHER_DOT = 95; // DITHER_DOT: luminosità dei puntini (0-255), più basso = testi più leggibili
+  const N = 196; // fotogrammi sfocati in assets/glow (4 al secondo dal video)
+  const glow = $("#glow"), cv = glow.querySelector("canvas"), g = cv.getContext("2d");
+  const imgs = new Array(N + 1);
+  const anchors = $$("[data-f]");
+  let pos = [], last = "";
+  const FRAMES = {"30": "data:image/webp;base64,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", "37": "data:image/webp;base64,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", "40": "data:image/webp;base64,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", "150": "data:image/webp;base64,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"};
+  const src = (i) => FRAMES[String(i)] || "";
+
+  // carica solo i fotogrammi usati dalle sezioni (attributo data-f)
+  const order = [...new Set(anchors.map((a) => +a.dataset.f))];
+  let k = 0;
+  const next = () => {
+    if (k >= order.length) return;
+    const i = order[k++], im = new Image();
+    im.onload = () => { imgs[i] = im; last = ""; paintGlow(); next(); };
+    im.onerror = next;
+    im.src = src(i);
+  };
+  for (let c = 0; c < 4; c++) next();
+
+  const nearest = (i) => { for (let d = 0; d < N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d]; } return null; };
+  const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+  function measure() {
+    pos = anchors.map((a) => { const r = a.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
+    cv.width = Math.max(64, Math.ceil(innerWidth / DITHER_PX)); cv.height = Math.max(64, Math.ceil(innerHeight / DITHER_PX));
+    last = "";
+  }
+  function state() {
+    const y = scrollY + innerHeight / 2, f = anchors.map((a) => +a.dataset.f);
+    if (y <= pos[0]) return [f[0], f[0], 0];
+    for (let i = 0; i < pos.length - 1; i++) {
+      if (y < pos[i + 1]) {
+        const t = (y - pos[i]) / (pos[i + 1] - pos[i]);
+        if (anchors[i].dataset.walk && anchors[i + 1].dataset.walk) {
+          const v = f[i] + t * (f[i + 1] - f[i]), a = Math.floor(v);
+          return [a, a + 1, v - a];
+        }
+        return [f[i], f[i + 1], smooth((t - 0.3) / 0.4)];
+      }
+    }
+    return [f[f.length - 1], f[f.length - 1], 0];
+  }
+  function cover(im) {
+    const W = cv.width, H = cv.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  function paintGlow() {
+    const [a, b, t] = state();
+    const key = a + "|" + b + "|" + t.toFixed(2);
+    if (key === last) return;
+    const ia = nearest(Math.min(N, Math.max(1, a))), ib = nearest(Math.min(N, Math.max(1, b)));
+    if (!ia) return;
+    last = key;
+    g.globalAlpha = 1; cover(ia);
+    if (ib && t > 0.01) { g.globalAlpha = t; cover(ib); }
+    dither();
+  }
+  // bianco e nero a puntini (Bayer 4x4)
+  const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map((v) => (v + 0.5) / 16);
+  function dither() {
+    const W = cv.width, H = cv.height; let d;
+    try { d = g.getImageData(0, 0, W, H); } catch (_) { cv.style.filter = "grayscale(1) contrast(1.4)"; return; }
+    const p = d.data;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const o = (y * W + x) * 4;
+      let l = (0.299 * p[o] + 0.587 * p[o + 1] + 0.114 * p[o + 2]) / 255;
+      l = Math.min(1, Math.max(0, (l - DITHER_LO) * DITHER_GAIN));
+      const v = l > BAYER[(y & 3) * 4 + (x & 3)] ? DITHER_DOT : 0;
+      p[o] = p[o + 1] = p[o + 2] = v; p[o + 3] = 255;
+    }
+    g.globalAlpha = 1; g.putImageData(d, 0, 0);
+  }
+  let raf = 0;
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paintGlow(); }); };
+  addEventListener("scroll", onScroll, { passive: true });
+  const bodyObs = new ResizeObserver(() => { measure(); paintGlow(); });
+  bodyObs.observe(document.body);
+  addEventListener("resize", () => { measure(); paintGlow(); });
+  measure(); paintGlow();
+}
+</script>
+</body>
+</html>

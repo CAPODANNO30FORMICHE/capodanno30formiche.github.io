@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Capodanno 30 Formiche</title>
-<meta name="claude:search" content="Sito di una festa di Capodanno in un locale underground: posti a numero chiuso con contatore, prezzi a scaglioni e dati per il bonifico da copiare. Dietro la pagina c'è una luce sfocata presa dal video del locale che cambia mentre scorri. Toni scuri, rosso, luce di abat-jour e titoli in serif.">
-<meta name="description" content="31 dicembre al 30 Formiche, Pigneto. Il locale tutto per noi: open bar e DJ. 120 posti.">
+<meta name="claude:search" content="Sito per una festa di Capodanno in stile poster su fondo bianco: in apertura migliaia di puntini come formiche formano una figura che balla, scorrendo scappano ai bordi e in fondo tornano a scrivere un saluto. Ci sono card con formiche rosse disegnate a mano, prezzi in rosso, passaggi per pagare con bonifico e link al gruppo WhatsApp. Pensato per il telefono.">
+<meta name="description" content="31 dicembre al 30 Formiche, Pigneto. Il locale tutto per noi: open bar, stuzzichini e DJ. 120 posti.">
 <meta property="og:title" content="Capodanno 30 Formiche">
-<meta property="og:description" content="31 dicembre al Pigneto. Il locale tutto per noi: open bar e DJ. 120 posti.">
+<meta property="og:description" content="31 dicembre al Pigneto. Il locale tutto per noi: open bar, stuzzichini e DJ. 120 posti.">
 <meta property="og:image" content="https://capodanno30formiche.github.io/assets/og.jpg">
 <meta name="theme-color" content="#110908">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,8 +76,8 @@ p { margin: 0; }
     <a class="mark" href="#">30 Formiche</a>
     <nav aria-label="Sezioni">
       <a href="#dentro">Cosa c'è</a>
-      <a href="#biglietti">Biglietti</a>
-            <a class="btn" href="#paga" id="topCta"><span class="bulb" aria-hidden="true"></span><span>Prendi il biglietto</span></a>
+      <a href="#biglietti">Prezzi</a>
+            <a class="btn" href="#paga" id="topCta"><span class="bulb" aria-hidden="true"></span><span>Prendi il tuo posto</span></a>
     </nav>
   </div>
 </header>
@@ -116,12 +116,13 @@ h1 span { display: block; font-style: italic; color: #e9d9c8; white-space: nowra
 @media (max-width: 420px) { .facts { grid-template-columns: 1fr 1fr; gap: 12px 16px; } }
 </style>
 <section class="hero wrap" aria-labelledby="title" data-f="37">
+  <div class="antstage" id="antStage" aria-hidden="true"></div>
   <h1 id="title">Capodanno <span>30 Formiche</span></h1>
   <div class="hero-row">
     <div class="hero-l">
-      <p class="lede">Il locale tutto per noi. Open bar, DJ e la mezzanotte sotto le volte di mattoni del Pigneto.</p>
+      <p class="lede">Il locale tutto per noi. Open bar, stuzzichini, DJ e la mezzanotte sotto le volte di mattoni del Pigneto.</p>
       <div class="actions">
-        <a class="btn js-cta" href="#paga">Prendi il biglietto · <span class="js-price">45 €</span></a>
+        <a class="btn js-cta" href="#paga">Prendi il tuo posto · <span class="js-price">45 €</span></a>
         <a class="btn ghost" href="#dentro">Cosa c'è dentro</a>
       </div>
     </div>
@@ -129,8 +130,8 @@ h1 span { display: block; font-style: italic; color: #e9d9c8; white-space: nowra
       <dl class="facts">
         <div><dt>Quando</dt><dd>31 dicembre, dalle <span class="js-doors nowrap">22:30</span></dd></div>
         <div><dt>Dove</dt><dd><a class="js-maps" href="#">Via del Mandrione 3</a></dd></div>
-        <div><dt>Dentro</dt><dd>Open bar e DJ fino alle <span class="js-until">5:00</span></dd></div>
-        <div><dt>Biglietto</dt><dd><span class="js-price nowrap">45 €</span> <span class="muted">poi <span class="js-late nowrap">50 €</span></span></dd></div>
+        <div><dt>Dentro</dt><dd>Open bar, stuzzichini e DJ fino alle <span class="js-until">5:00</span></dd></div>
+        <div><dt>Posto</dt><dd><span class="js-price nowrap">45 €</span> <span class="muted">poi <span class="js-late nowrap">50 €</span></span></dd></div>
       </dl>
       <div class="meter" aria-live="polite">
         <div class="meter-top"><b><span class="js-conf">–</span> <small>su <span class="js-cap">120</span></small></b><span class="js-meter-note">in lista</span></div>
@@ -150,22 +151,57 @@ h1 span { display: block; font-style: italic; color: #e9d9c8; white-space: nowra
 @media (max-width: 860px) { .night { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .items { grid-template-columns: 1fr; gap: 28px; } .item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 18px; } .item svg { grid-row: span 2; margin: 0; } }
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <symbol id="antBody" viewBox="0 0 100 100"><g filter="url(#rough)" stroke="#0A100D" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M45 15 C42 8 38 5 33 4M55 15 C58 8 62 5 67 4" fill="none" stroke-width="3.5"/>
+  <circle cx="33" cy="4" r="3" fill="#0A100D"/><circle cx="67" cy="4" r="3" fill="#0A100D"/>
+  <path d="M44 82 L39 96 L31 97M56 82 L61 96 L69 97" fill="none" stroke-width="5.5"/>
+  <path d="M42 47 L30 54M58 47 L70 54" fill="none" stroke-width="4.5"/>
+  <ellipse cx="50" cy="67" rx="17" ry="20" fill="#A22C29" stroke-width="4"/>
+  <path d="M41 60 Q44 52 52 50" fill="none" stroke="#D06A5F" stroke-width="3"/>
+  <ellipse cx="50" cy="43" rx="9.5" ry="10.5" fill="#A22C29" stroke-width="4"/>
+  <circle cx="50" cy="24" r="12.5" fill="#A22C29" stroke-width="4"/>
+  <ellipse cx="45" cy="23" rx="2.8" ry="3.8" fill="#ECEBE2" stroke="none"/><ellipse cx="55" cy="23" rx="2.8" ry="3.8" fill="#ECEBE2" stroke="none"/><circle cx="45.6" cy="24" r="1.5" fill="#0A100D" stroke="none"/><circle cx="55.6" cy="24" r="1.5" fill="#0A100D" stroke="none"/>
+</g></symbol>
+</defs></svg>
 <section class="band wrap" id="dentro" aria-labelledby="nightTitle" data-f="150">
   <div class="night">
     <h2 id="nightTitle">Cosa c'è dentro</h2>
     <div class="items">
       <div class="item">
-        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 10h28l-3 22a11 11 0 0 1-22 0z"/><path d="M28 43v6M20 49h16"/><path d="M16.5 22h23"/><circle cx="34" cy="16" r="2"/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#antBody"/><g filter="url(#rough)" stroke="#0A100D" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M41 38 C32 44 30 52 36 58" fill="none" stroke-width="5.5"/>
+  <path d="M59 38 C68 32 72 24 74 16" fill="none" stroke-width="5.5"/>
+  <path d="M62 2 L88 2 L75 17 Z" fill="#ECEBE2" stroke-width="3.5"/><path d="M75 17 L75 27 M69 28 L81 28" fill="none" stroke-width="3.5"/>
+  <path d="M80 -6 L74 6" fill="none" stroke-width="3"/><circle cx="68" cy="5" r="2.2" fill="#A22C29" stroke-width="2"/>
+  <path d="M44 31 Q50 35 56 31" fill="none" stroke-width="2.5"/></g></svg>
         <h3>Open bar</h3>
         <p>Tutta la notte, dai due banconi. Nessun gettone, nessuna cassa: hai già pagato.</p>
       </div>
       <div class="item">
-        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="20"/><circle cx="28" cy="28" r="6"/><circle cx="28" cy="28" r="1.5"/><path d="M28 12a16 16 0 0 1 16 16M28 17a11 11 0 0 1 11 11"/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#antBody"/><g filter="url(#rough)" stroke="#0A100D" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M41 39 C33 42 32 36 40 32M59 39 C67 42 68 36 60 32" fill="none" stroke-width="5.5"/>
+  <path d="M30 22 L58 30 L40 52 Z" fill="#ECEBE2" stroke-width="3.5"/><path d="M30 22 L58 30" fill="none" stroke-width="6"/>
+  <circle cx="42" cy="32" r="3" fill="#902923" stroke-width="2"/><circle cx="44" cy="42" r="2.6" fill="#902923" stroke-width="2"/></g></svg>
+        <h3>Stuzzichini</h3>
+        <p>Pizza e patatine per tutta la sera, già comprese nel prezzo.</p>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#antBody"/><g filter="url(#rough)" stroke="#0A100D" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M36 24 C36 6 64 6 64 24" fill="none" stroke-width="4.5"/>
+  <rect x="31" y="20" width="8" height="12" rx="3" fill="#0A100D"/><rect x="61" y="20" width="8" height="12" rx="3" fill="#0A100D"/>
+  <ellipse cx="50" cy="78" rx="30" ry="10" fill="#0A100D" stroke-width="3"/><ellipse cx="50" cy="77" rx="9" ry="3.2" fill="#A22C29" stroke="none"/>
+  <path d="M41 40 C30 50 28 62 36 72M59 40 C72 46 74 60 66 72" fill="none" stroke-width="5.5"/></g></svg>
         <h3>DJ</h3>
         <p>Musica dalla mezzanotte in poi, fino alle <span class="js-until">5:00</span>, nella sala in fondo sotto l'arco.</p>
       </div>
       <div class="item">
-        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="18" cy="28" r="9"/><circle cx="18" cy="28" r="3"/><path d="M27 28h22M41 28v8M47 28v6"/></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#antBody"/><g filter="url(#rough)" stroke="#0A100D" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M41 39 C30 46 34 56 48 54M59 39 C70 46 66 56 52 54" fill="none" stroke-width="5.5"/>
+  <path d="M42 18 L48 21M58 18 L52 21" fill="none" stroke-width="3"/>
+  <circle cx="83" cy="40" r="7" fill="#ECEBE2" stroke-width="3.5"/><circle cx="83" cy="40" r="2.2" fill="#0A100D" stroke="none"/>
+  <path d="M83 47 L83 70 M83 60 L89 60 M83 66 L88 66" fill="none" stroke-width="3.5"/></g></svg>
         <h3>Solo noi</h3>
         <p>Il locale è chiuso al pubblico. Dentro ci sono soltanto le <span class="js-cap">120</span> persone in lista.</p>
       </div>
@@ -201,10 +237,10 @@ h1 span { display: block; font-style: italic; color: #e9d9c8; white-space: nowra
   <div class="wrap tk-grid">
     <div>
       <h2 id="tkTitle">Due prezzi, conta la data del bonifico</h2>
-      <p>Il biglietto è uno a testa e comprende tutta la serata. Prima fai il bonifico, meno spendi.</p>
+      <p>Un posto a testa, e comprende tutta la serata. Prima fai il bonifico, meno spendi.</p>
       <div class="tiers">
-        <div class="tier" id="tierEarly"><span class="sticker teal js-now-early">Adesso</span><b class="js-early">45 €</b><span class="when">bonifico entro il <span class="js-early-date nowrap">20 dicembre</span></span><span class="t-inc">Open bar, DJ, ingresso</span></div>
-        <div class="tier" id="tierLate"><span class="sticker teal js-now-late" hidden>Adesso</span><b class="js-late">50 €</b><span class="when">bonifico dal <span class="js-late-date nowrap">21 dicembre</span></span><span class="t-inc">Open bar, DJ, ingresso</span></div>
+        <div class="tier" id="tierEarly"><span class="sticker teal js-now-early">Adesso</span><b class="js-early">45 €</b><span class="when">bonifico entro il <span class="js-early-date nowrap">15 dicembre</span></span><span class="t-inc">Open bar, stuzzichini, DJ</span></div>
+        <div class="tier" id="tierLate"><span class="sticker teal js-now-late" hidden>Adesso</span><b class="js-late">50 €</b><span class="when">bonifico dal <span class="js-late-date nowrap">16 dicembre</span></span><span class="t-inc">Open bar, stuzzichini, DJ</span></div>
       </div>
     </div>
     <ol class="steps" aria-label="Come funziona">
@@ -266,8 +302,8 @@ input:focus { outline: none; border-color: var(--paper); }
 <section class="band wrap" id="paga" aria-labelledby="payTitle" data-f="40">
   <div class="payg">
     <div class="pay-head">
-      <h2 id="payTitle">Il tuo biglietto</h2>
-      <p>Un biglietto a persona. Fai il bonifico con questi dati, poi scrivilo nel gruppo WhatsApp: ti aggiungiamo noi alla lista.</p>
+      <h2 id="payTitle">Prendi il tuo posto!</h2>
+      <p>Un posto a persona. Fai il bonifico con questi dati, poi scrivilo nel gruppo WhatsApp: ti aggiungiamo noi alla lista.</p>
     </div>
 
     <div>
@@ -304,7 +340,7 @@ input:focus { outline: none; border-color: var(--paper); }
         <div class="t-stub"><span>Ingresso</span></div>
         <div class="stamp">Da pagare</div>
       </div>
-      <p class="ticket-note">Il biglietto vero è il tuo nome nella lista all'ingresso.</p>
+      <p class="ticket-note">Il tuo posto è il tuo nome nella lista all'ingresso.</p>
     </div>
   </div>
 </section>
@@ -314,6 +350,7 @@ footer.foot { border-top: 1px solid var(--rule); padding-block: 40px calc(40px +
 .foot .wrap { display: flex; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; align-items: baseline; }
 .foot .mark { font-size: 26px; color: var(--paper); }
 </style>
+<div class="antend wrap" id="antEnd" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap">
     <span class="mark">Capodanno 30 Formiche</span>
@@ -323,64 +360,65 @@ footer.foot { border-top: 1px solid var(--rule); padding-block: 40px calc(40px +
 </footer>
 
 <style>
-/* ===== variante bianco e nero a puntini, vetro, sans + mono ===== */
-:root { --bg:#000; --plate:#0b0b0b; --rule:rgba(255,255,255,.16); --dust:#c4c4c4; --ash:#e2e2e2; --paper:#fff; --ink:#000;
-  --red:#ff3b2f; --teal:#fff; --lamp:#ff3b2f; --lamp-ink:#000;
-  --display: "Inter Tight", "IBM Plex Sans", system-ui, sans-serif;
-  --glass: rgba(20,20,20,.42); --glass-line: rgba(255,255,255,.18); }
-body { text-shadow: 0 0 10px #000, 0 0 3px #000; }
-.ticket, .tier, .btn, .sticker, .demo, .stamp, .glassy, .top { text-shadow:none; }
+/* ===== variante "poster": fondo bianco, formiche a puntini, accento rosso ===== */
+:root { --bg:#D6D5C9; --paper:#0A100D; --ink:#D6D5C9; --plate:#D6D5C9; --rule:rgba(10,16,13,.18); --dust:#565b55; --ash:#2f3430;
+  --sage:#B9BAA3; --red:#A22C29; --red-deep:#902923; --sheet:#ECEBE2; --teal:#0A100D; --lamp:#A22C29; --lamp-ink:#ECEBE2;
+  --display: "Inter Tight", "IBM Plex Sans", system-ui, sans-serif; --line: 2.5px solid #0A100D; }
+body { text-shadow: none; }
+.glow { display: none; }
 h1, h2, h3, .lede, .mark, .tier b, .pay dd.big, .meter-top b { font-family: var(--display) !important; font-style: normal !important; }
-h1 { font-weight: 700 !important; letter-spacing: -.045em !important; line-height: .9 !important; text-transform: uppercase; font-size: clamp(44px, 13.4vw, 172px) !important; }
+h1 { font-weight: 800 !important; letter-spacing: -.05em !important; line-height: .88 !important; text-transform: uppercase; font-size: clamp(44px, 13.4vw, 172px) !important; text-shadow: none !important; }
 h1 span { font-style: normal; color: var(--paper); }
-h2 { font-weight: 600 !important; letter-spacing: -.035em !important; }
-h3 { font-weight: 600 !important; letter-spacing: -.02em; }
-.lede { font-weight: 400 !important; letter-spacing: -.01em; }
-.mark { font-weight: 700 !important; letter-spacing: -.03em; text-transform: uppercase; font-size: 19px !important; }
-/* etichette tecniche in mono */
-.facts dt, .pay dt, .meter-top > span, .hero-foot, .tier .when, .tier .t-inc, .sticker, .pay label small, .demo {
-  font-family: var(--mono) !important; }
+h2 { font-weight: 700 !important; letter-spacing: -.04em !important; }
+h3 { font-weight: 700 !important; letter-spacing: -.025em; }
+.mark { font-weight: 800 !important; letter-spacing: -.04em; text-transform: uppercase; font-size: 19px !important; }
+.facts dt, .pay dt, .meter-top > span, .hero-foot, .tier .when, .tier .t-inc, .sticker, .pay label small { font-family: var(--mono) !important; }
 .facts dt, .pay dt { text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px !important; }
-.sticker { text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px !important; border-radius: 3px; }
-.steps li::before { font: 500 13px/1.9 var(--mono) !important; content: "0" counter(s) !important; color: var(--red) !important; }
-/* sfondo */
-.glow { background:#000; }
-.glow canvas { image-rendering: pixelated; image-rendering: crisp-edges; transform:none; }
-.glow::before { background: radial-gradient(120% 90% at 50% 35%, rgba(0,0,0,.05), rgba(0,0,0,.7)); }
-.glow::after { display:none; }
-/* vetro */
-.top, .glassy, .pay dl, .then, .item, .bar {
-  background: var(--glass) !important; border: 1px solid var(--glass-line) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px -12px rgba(0,0,0,.8); }
-.top { border-width: 0 0 1px !important; border-radius: 0; background: rgba(10,10,10,.5) !important; }
-.item { padding: 20px; border-radius: 18px; }
-.item p { color: var(--ash); }
-.pay dl { padding: 4px 18px; border-radius: 18px; }
-.pay dl > div:last-child { border-bottom: 0; }
-.then { border-radius: 18px; }
-.then, .pay dl, .item { text-shadow: none; }
-.pay dd.big { color: var(--red); font-weight: 600 !important; }
-.copy { border-color: var(--glass-line); background: rgba(255,255,255,.06); }
-.pay input { background: rgba(20,20,20,.5) !important; border-color: var(--glass-line) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-radius: 12px; }
-.btn.ghost { background: rgba(20,20,20,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-color: var(--glass-line); }
-/* contatore e prezzi in rosso */
-.bar { height: 12px; box-shadow: none; }
+.sticker { text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px !important; border-radius: 3px; background: var(--red) !important; color: var(--sheet) !important; box-shadow: none !important; }
+.steps li::before { font: 500 13px/1.9 var(--mono) !important; content: "0" counter(s) !important; color: var(--sage) !important; }
+/* barra in alto */
+.top { background: rgba(214,213,201,.78) !important; border-bottom: 1px solid var(--rule) !important; -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+.bulb { background: var(--red); box-shadow: 0 0 8px 2px rgba(162,44,41,.55); }
+/* apertura: spazio per la figura di formiche */
+.antstage { height: clamp(300px, 50svh, 560px); margin-top: -8px; }
+.hero { padding-top: 12px !important; align-content: start; min-height: auto; }
+.facts, .hero-foot { border-color: var(--rule) !important; }
+.bar { height: 12px; background: var(--sheet); box-shadow: none; border: 2px solid var(--paper); }
 .bar .conf { background: var(--red); }
-.bulb { background: var(--red); box-shadow: 0 0 10px 2px rgba(255,59,47,.6); }
-.tickets { background: rgba(0,0,0,.35); border-block: 1px solid var(--glass-line); }
-.tk-grid > div > p, .steps span { color:#d8d8d8; }
-.steps li, .steps li:last-child { border-color: var(--glass-line); }
-.tier { border-radius: 10px; }
-.tier b { color: var(--red); font-weight: 600 !important; letter-spacing: -.04em; }
-.tier .t-inc { color:#555; border-top-color: rgba(0,0,0,.25); }
-.tier .sticker, .sticker.teal, .sticker.red { background: var(--red); color:#fff; box-shadow:none; }
-.wa { background:#fff; border-color:#fff; color:#000; }
-.wa:hover { color:#fff; }
-.ticket { border-radius: 12px; }
-.stamp { color: var(--red); border-color: var(--red); background: rgba(255,255,255,.9); font-family: var(--mono) !important; }
+.btn.ghost { border: 2px solid var(--paper); background: rgba(236,235,226,.6); }
+/* vetro chiaro sopra le formiche */
+.item, .pay dl, .then { background: rgba(236,235,226,.62) !important; border: var(--line) !important; border-radius: 20px;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.item { padding: 18px 20px; }
+.item svg { width: 92px !important; height: 92px !important; margin: 0 0 6px !important; stroke: none !important; overflow: visible; }
+.item p { color: var(--ash); }
+@media (min-width: 601px) { .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .item { grid-template-columns: 92px minmax(0, 1fr) !important; gap: 0 14px !important; align-items: center; } }
+.pay dl { padding: 4px 18px; }
+.pay dl > div:last-child { border-bottom: 0; }
+.pay dd.big { color: var(--red); font-weight: 700 !important; }
+.facts .js-price { color: var(--red); font-weight: 700; }
+.t-ev i { color: var(--red) !important; }
+.copy { border: 2px solid var(--paper); color: var(--paper); background: var(--sheet); }
+.copy:hover { background: var(--paper); color: var(--sheet); }
+.pay input { background: var(--sheet) !important; border: var(--line) !important; border-radius: 12px; color: var(--paper); }
+.wa { background: var(--paper); border-color: var(--paper); color: var(--sheet); }
+.wa:hover { background: var(--sheet); color: var(--paper); }
+/* fascia prezzi: nera, come un poster stampato al contrario */
+.tickets { --paper:#ECEBE2; --ink:#0A100D; --ash:#D6D5C9; --dust:#B9BAA3; --rule:rgba(214,213,201,.22); background: #0A100D !important; color: #ECEBE2; }
+.tk-grid > div > p, .steps span { color: #D6D5C9; }
+.steps li, .steps li:last-child { border-color: var(--rule); }
+.tier { border-radius: 12px; }
+.tier b { color: var(--red); font-weight: 700 !important; letter-spacing: -.045em; }
+.tier .t-inc { color: #565b55; border-top-color: rgba(10,16,13,.25); }
+/* il biglietto di carta resta bianco */
+.ticket { --paper:#ECEBE2; --ink:#0A100D; background: var(--sheet) !important; color: #0A100D; border: var(--line); border-radius: 12px; box-shadow: 6px 6px 0 #0A100D; }
+.stamp { color: var(--red); border-color: var(--red); background: rgba(236,235,226,.92); font-family: var(--mono) !important; }
 .t-ev i { color: var(--red); font-style: normal; }
-.demo { background: var(--red); color:#fff; }
+/* finale: le formiche tornano */
+.antend { height: clamp(260px, 42svh, 460px); }
+/* il canvas delle formiche, dietro a tutto */
+#ants { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 </style>
 <script>
 {
@@ -422,7 +460,7 @@ h3 { font-weight: 600 !important; letter-spacing: -.02em; }
     $(".js-wa-missing").hidden = !!e.whatsapp_link;
     const full = free === 0;
     $("#payArea").hidden = full; $("#closedArea").hidden = !full; $(".ticket-col").hidden = full;
-    $$(".js-cta").forEach((a) => { a.firstChild.textContent = full ? "Lista piena" : "Prendi il biglietto · "; a.lastElementChild.hidden = full; });
+    $$(".js-cta").forEach((a) => { a.firstChild.textContent = full ? "Lista piena" : "Prendi il tuo posto · "; a.lastElementChild.hidden = full; });
   }
   // ---- i dati stanno in dati.js: lo carico sempre fresco, senza cache
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -430,7 +468,7 @@ h3 { font-weight: 600 !important; letter-spacing: -.02em; }
     const D = window.CF_DATI || {};
     const e = {
       capacity: Math.max(1, +D.posti || 120), confirmed: Math.max(0, +D.inLista || 0),
-      price_early: +D.prezzoRidotto || 45, price_late: +D.prezzoPieno || 50, early_until: D.ultimoGiornoRidotto || "2026-12-20",
+      price_early: +D.prezzoRidotto || 45, price_late: +D.prezzoPieno || 50, early_until: D.ultimoGiornoRidotto || "2026-12-15",
       holder: (D.intestatario || "").trim(), iban: (D.iban || "").trim(), whatsapp_link: (D.whatsapp || "").trim(),
     };
     e.price_now = today() <= e.early_until ? e.price_early : e.price_late;
@@ -482,6 +520,7 @@ h3 { font-weight: 600 !important; letter-spacing: -.02em; }
 
   // ---- la luce sfocata del locale che cambia scorrendo
   const DITHER_PX = 4, DITHER_LO = 0.08, DITHER_GAIN = 1.1, DITHER_DOT = 95; // DITHER_DOT: luminosità dei puntini (0-255), più basso = testi più leggibili
+  const NO_GLOW = true;
   const N = 196; // fotogrammi sfocati in assets/glow (4 al secondo dal video)
   const glow = $("#glow"), cv = glow.querySelector("canvas"), g = cv.getContext("2d");
   const imgs = new Array(N + 1);
@@ -499,7 +538,7 @@ h3 { font-weight: 600 !important; letter-spacing: -.02em; }
     im.onerror = next;
     im.src = src(i);
   };
-  for (let c = 0; c < 4; c++) next();
+  if (!NO_GLOW) for (let c = 0; c < 4; c++) next();
 
   const nearest = (i) => { for (let d = 0; d < N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d]; } return null; };
   const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
@@ -529,6 +568,7 @@ h3 { font-weight: 600 !important; letter-spacing: -.02em; }
     g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
   }
   function paintGlow() {
+    if (NO_GLOW) return;
     const [a, b, t] = state();
     const key = a + "|" + b + "|" + t.toFixed(2);
     if (key === last) return;
@@ -561,6 +601,142 @@ h3 { font-weight: 600 !important; letter-spacing: -.02em; }
   bodyObs.observe(document.body);
   addEventListener("resize", () => { measure(); paintGlow(); });
   measure(); paintGlow();
+}
+</script>
+<canvas id="ants" aria-hidden="true"></canvas>
+<script>
+// ===== formiche a puntini: in apertura formano una figura che balla, scorrendo scappano, in fondo tornano =====
+{
+  const cv = document.getElementById("ants"), g = cv.getContext("2d");
+  const stage = document.getElementById("antStage"), end = document.getElementById("antEnd");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const COUNT = innerWidth < 700 ? 1500 : 2200;
+  const TONES = ["#0A100D", "#0A100D", "#0A100D", "#1d221f", "#30352f", "#474b45", "#62665e", "#7d8077"];
+  let W = 0, H = 0, dpr = 1;
+
+  // pose del ballerino: testa [x, y, r] e arti come linee spesse, in un quadrato 0..1
+  const POSES = [
+    { head: [.50, .13, .085], limbs: [[.50,.22,.50,.52], [.50,.27,.30,.10], [.50,.27,.72,.08], [.50,.52,.36,.74], [.36,.74,.30,.96], [.50,.52,.66,.72], [.66,.72,.74,.95]] },
+    { head: [.56, .14, .085], limbs: [[.55,.23,.50,.52], [.53,.28,.80,.16], [.53,.28,.30,.40], [.30,.40,.20,.30], [.50,.52,.40,.75], [.40,.75,.42,.97], [.50,.52,.72,.62], [.72,.62,.88,.72]] },
+    { head: [.45, .14, .085], limbs: [[.46,.23,.50,.52], [.48,.28,.22,.18], [.48,.28,.70,.40], [.70,.40,.80,.28], [.50,.52,.60,.75], [.60,.75,.58,.97], [.50,.52,.28,.62], [.28,.62,.13,.70]] },
+  ];
+  function sample(draw, WS = 220, HS = 220) {
+    const S = HS, oc = document.createElement("canvas"); oc.width = WS; oc.height = HS;
+    const c = oc.getContext("2d"); c.fillStyle = c.strokeStyle = "#000"; c.lineCap = "round"; c.lineJoin = "round";
+    draw(c, S);
+    const d = c.getImageData(0, 0, WS, HS).data, pts = [];
+    for (let y = 0; y < HS; y += 2) for (let x = 0; x < WS; x += 2) if (d[(y * WS + x) * 4 + 3] > 128) pts.push([x / WS, y / HS]);
+    const out = [];
+    for (let i = 0; i < COUNT; i++) out.push(pts[Math.floor(Math.random() * pts.length)] || [.5, .5]);
+    return out.sort((a, b) => (a[1] - b[1]) || (a[0] - b[0]));
+  }
+  const poseDraw = (P) => (c, S) => {
+    c.lineWidth = S * .1;
+    c.beginPath(); c.arc(P.head[0] * S, P.head[1] * S, P.head[2] * S, 0, Math.PI * 2); c.fill();
+    c.lineWidth = S * .115; c.beginPath(); c.moveTo(P.limbs[0][0] * S, P.limbs[0][1] * S); c.lineTo(P.limbs[0][2] * S, P.limbs[0][3] * S); c.stroke();
+    c.lineWidth = S * .09;
+    for (const l of P.limbs.slice(1)) { c.beginPath(); c.moveTo(l[0] * S, l[1] * S); c.lineTo(l[2] * S, l[3] * S); c.stroke(); }
+  };
+  const textDraw = (c, S) => {
+    const WS = S * 2; c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = `800 ${S * .27}px "Inter Tight", "IBM Plex Sans", system-ui, sans-serif`;
+    c.fillText("CI VEDIAMO", WS / 2, S * .27);
+    c.font = `800 ${S * .46}px "Inter Tight", "IBM Plex Sans", system-ui, sans-serif`;
+    c.fillText("IL 31", WS / 2, S * .7);
+  };
+
+  let poses = [], words = [], ants = [];
+  function build() {
+    poses = POSES.map((P) => sample(poseDraw(P)));
+    words = sample(textDraw, 440, 220);
+    ants = Array.from({ length: COUNT }, () => ({
+      x: 0, y: 0, gone: true, wait: Math.random() * 90,
+      dir: Math.random() * Math.PI * 2, v: 0, top: 1.7 + Math.random() * 1.7, // velocità massima personale
+      pause: 0, mill: Math.random() * Math.PI * 2, exit: null,
+      tone: TONES[Math.floor(Math.random() * TONES.length)],
+    }));
+  }
+  function size() {
+    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  // un punto a caso appena fuori da uno dei quattro bordi
+  function edgePoint() {
+    const side = Math.floor(Math.random() * 4), m = 14;
+    if (side === 0) return [Math.random() * W, -m];
+    if (side === 1) return [W + m, Math.random() * H];
+    if (side === 2) return [Math.random() * W, H + m];
+    return [-m, Math.random() * H];
+  }
+  // il bordo più vicino, con un po' di disordine
+  function exitPoint(a) {
+    const opts = [[a.x, -20], [W + 20, a.y], [a.x, H + 20], [-20, a.y]];
+    const d = [a.y, W - a.x, H - a.y, a.x].map((v) => v + Math.random() * 160);
+    const j = d.indexOf(Math.min(...d)), p = opts[j], r = (Math.random() - .5) * 160, out = 30 + Math.random() * 40;
+    // disordine solo lungo il bordo: la meta resta sempre fuori dallo schermo
+    return j === 0 ? [p[0] + r, -out] : j === 1 ? [W + out, p[1] + r] : j === 2 ? [p[0] + r, H + out] : [-out, p[1] + r];
+  }
+  const wrap = (v) => Math.atan2(Math.sin(v), Math.cos(v));
+  // passo da formica: gira piano verso la meta, con tremolio, accelera e frena, ogni tanto si ferma
+  function step(a, tx, ty, k, near) {
+    const dx = tx - a.x, dy = ty - a.y, dist = Math.hypot(dx, dy);
+    if (a.pause > 0) { a.pause -= k; return dist; }
+    let want = Math.atan2(dy, dx), speed = a.top;
+    if (dist < near) { // arrivata: gironzola attorno al suo punto
+      a.mill += (Math.random() - .5) * .9 * k;
+      want = Math.atan2(dy + Math.sin(a.mill) * near, dx + Math.cos(a.mill) * near);
+      speed = a.top * .22;
+      if (Math.random() < .004 * k) a.pause = 10 + Math.random() * 50;
+    } else if (Math.random() < .0015 * k) a.pause = 4 + Math.random() * 18;
+    const far = Math.min(1, dist / 60);
+    a.dir += wrap(want - a.dir) * Math.min(1, (.32 - far * .14) * k) + (Math.random() - .5) * (.25 + far * .35) * k;
+    if (dist > near && dist < a.v * 3) speed = Math.max(.4, dist / 3); // frena prima di arrivare
+    a.v += (speed - a.v) * .1 * k;
+    a.x += Math.cos(a.dir) * a.v * k; a.y += Math.sin(a.dir) * a.v * k;
+    return dist;
+  }
+  let t0 = performance.now(), last = t0;
+  function frame(now) {
+    const k = Math.min(2.5, (now - last) / 16.7); last = now;
+    const t = (now - t0) / 1000;
+    const pose = poses[still ? 0 : Math.floor(t / 1.6) % poses.length];
+    const sr = stage.getBoundingClientRect(), er = end.getBoundingClientRect();
+    const mode = sr.bottom > H * .3 ? "fig" : er.top < H * .95 ? "txt" : "away";
+    const fs = Math.min(sr.height, sr.width * .9), fx0 = sr.left + (sr.width - fs) / 2, fy0 = sr.top + (sr.height - fs) / 2;
+    const bw = Math.min(er.width * .92, er.height * 2.2), bx0 = er.left + (er.width - bw) / 2, by0 = er.top + (er.height - bw / 2) / 2;
+    g.clearRect(0, 0, W, H);
+    for (let i = 0; i < ants.length; i++) {
+      const a = ants[i];
+      if (mode === "away") {
+        if (!a.gone) {
+          if (!a.exit) a.exit = exitPoint(a);
+          a.top2 = a.top2 || a.top * 1.6; const keep = a.top; a.top = a.top2;
+          step(a, a.exit[0], a.exit[1], k, 0); a.top = keep;
+          if (a.x < -12 || a.x > W + 12 || a.y < -12 || a.y > H + 12) { a.gone = true; a.exit = null; a.wait = Math.random() * 120; }
+        }
+      } else {
+        a.exit = null;
+        const tg = mode === "fig" ? pose[i] : words[i];
+        const tx = mode === "fig" ? fx0 + tg[0] * fs : bx0 + tg[0] * bw;
+        const ty = mode === "fig" ? fy0 + tg[1] * fs : by0 + tg[1] * bw / 2;
+        if (a.gone) { // risbucano da tutti i bordi, un po' alla volta
+          if ((a.wait -= k) > 0) continue;
+          [a.x, a.y] = edgePoint(); a.gone = false; a.v = a.top; a.dir = Math.atan2(ty - a.y, tx - a.x);
+        }
+        if (still) { a.x = tx; a.y = ty; }
+        else step(a, tx, ty, k, mode === "txt" ? 2.2 : 3.5);
+      }
+      if (a.gone || a.x < -6 || a.x > W + 6 || a.y < -6 || a.y > H + 6) continue;
+      // corpo e testa: due puntini allineati nella direzione in cui cammina
+      g.fillStyle = a.tone;
+      g.fillRect(a.x - 1.3, a.y - 1.3, 2.6, 2.6);
+      g.fillRect(a.x + Math.cos(a.dir) * 2.1 - .9, a.y + Math.sin(a.dir) * 2.1 - .9, 1.8, 1.8);
+    }
+    requestAnimationFrame(frame);
+  }
+  size();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { build(); requestAnimationFrame(frame); });
+  addEventListener("resize", size);
 }
 </script>
 </body>
